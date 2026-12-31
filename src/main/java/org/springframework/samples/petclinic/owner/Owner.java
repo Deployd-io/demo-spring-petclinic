@@ -33,6 +33,8 @@ import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.NotBlank;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Simple JavaBean domain object representing an owner.
@@ -47,6 +49,7 @@ import jakarta.validation.constraints.NotBlank;
 @Entity
 @Table(name = "owners")
 public class Owner extends Person {
+private static final Logger log = LoggerFactory.getLogger(Owner.class);
 
 	@Column
 	@NotBlank
@@ -67,37 +70,56 @@ public class Owner extends Person {
 	private final List<Pet> pets = new ArrayList<>();
 
 	public String getAddress() {
+		log.debug(">>> Entering getAddress()");
+		log.debug("<<< Exiting getAddress()");
 		return this.address;
 	}
 
 	public void setAddress(String address) {
+		log.debug(">>> Entering setAddress(address=<redacted>)");
 		this.address = address;
+		log.debug("setAddress(address=<redacted>): this.address → <redacted>");
+		log.debug("<<< Exiting setAddress(address=<redacted>)");
 	}
 
 	public String getCity() {
+		log.debug(">>> Entering getCity()");
+		log.debug("<<< Exiting getCity()");
 		return this.city;
 	}
 
 	public void setCity(String city) {
+		log.debug(">>> Entering setCity(city={})", city);
 		this.city = city;
+		log.debug("setCity(city={}): this.city → {}", city, this.city);
+		log.debug("<<< Exiting setCity(city={})", city);
 	}
 
 	public String getTelephone() {
+		log.debug(">>> Entering getTelephone()");
+		log.debug("<<< Exiting getTelephone()");
 		return this.telephone;
 	}
 
 	public void setTelephone(String telephone) {
+		log.debug(">>> Entering setTelephone(telephone=<redacted>)");
 		this.telephone = telephone;
+		log.debug("setTelephone(telephone=<redacted>): this.telephone → <redacted>");
+		log.debug("<<< Exiting setTelephone(telephone=<redacted>)");
 	}
 
 	public List<Pet> getPets() {
+		log.debug(">>> Entering getPets()");
+		log.debug("<<< Exiting getPets()");
 		return this.pets;
 	}
 
 	public void addPet(Pet pet) {
+		log.debug(">>> Entering addPet(pet=<redacted>)");
 		if (pet.isNew()) {
 			getPets().add(pet);
 		}
+		log.debug("<<< Exiting addPet(pet=<redacted>)");
 	}
 
 	/**
@@ -106,7 +128,10 @@ public class Owner extends Person {
 	 * @return the Pet with the given name, or null if no such Pet exists for this Owner
 	 */
 	public Pet getPet(String name) {
-		return getPet(name, false);
+		log.debug(">>> Entering getPet(name={})", name);
+		Pet result = getPet(name, false);
+		log.debug("<<< Exiting getPet(name={})", name);
+		return result;
 	}
 
 	/**
@@ -146,7 +171,8 @@ public class Owner extends Person {
 
 	@Override
 	public String toString() {
-		return new ToStringCreator(this).append("id", this.getId())
+		log.debug(">>> Entering toString()");
+		String result = new ToStringCreator(this).append("id", this.getId())
 			.append("new", this.isNew())
 			.append("lastName", this.getLastName())
 			.append("firstName", this.getFirstName())
@@ -154,6 +180,8 @@ public class Owner extends Person {
 			.append("city", this.city)
 			.append("telephone", this.telephone)
 			.toString();
+		log.debug("<<< Exiting toString() -> {}", result);
+		return result;
 	}
 
 	/**
@@ -162,15 +190,18 @@ public class Owner extends Person {
 	 * @param visit the visit to add, must not be {@literal null}.
 	 */
 	public void addVisit(Integer petId, Visit visit) {
+		log.debug(">>> Entering addVisit(petId={},visit={})", petId, visit);
 
 		Assert.notNull(petId, "Pet identifier must not be null!");
 		Assert.notNull(visit, "Visit must not be null!");
 
 		Pet pet = getPet(petId);
+		log.debug("addVisit(petId={},visit={}): pet → <redacted>", petId, visit);
 
 		Assert.notNull(pet, "Invalid Pet identifier!");
 
 		pet.addVisit(visit);
+		log.debug("<<< Exiting addVisit(petId={},visit={})", petId, visit);
 	}
 
 }
