@@ -19,6 +19,8 @@ import jakarta.persistence.Column;
 import jakarta.persistence.MappedSuperclass;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Simple JavaBean domain object representing an person.
@@ -27,6 +29,7 @@ import jakarta.validation.constraints.Size;
  */
 @MappedSuperclass
 public class Person extends BaseEntity {
+private static final Logger log = LoggerFactory.getLogger(Person.class);
 
 	@Column(length = 30)
 	@Size(max = 30)
@@ -39,19 +42,29 @@ public class Person extends BaseEntity {
 	private String lastName;
 
 	public String getFirstName() {
+		log.debug(">>> Entering getFirstName()");
+		log.debug("<<< Exiting getFirstName()");
 		return this.firstName;
 	}
 
 	public void setFirstName(String firstName) {
+		log.debug(">>> Entering setFirstName(firstName=<redacted>)");
 		this.firstName = firstName;
+		log.debug("setFirstName(firstName=<redacted>): this.firstName → <redacted>");
+		log.debug("<<< Exiting setFirstName(firstName=<redacted>)");
 	}
 
 	public String getLastName() {
+		log.debug(">>> Entering getLastName()");
+		log.debug("<<< Exiting getLastName()");
 		return this.lastName;
 	}
 
 	public void setLastName(String lastName) {
+		log.debug(">>> Entering setLastName(lastName=<redacted>)");
 		this.lastName = lastName;
+		log.debug("setLastName(lastName=<redacted>): this.lastName → <redacted>");
+		log.debug("<<< Exiting setLastName(lastName=<redacted>)");
 	}
 
 }
